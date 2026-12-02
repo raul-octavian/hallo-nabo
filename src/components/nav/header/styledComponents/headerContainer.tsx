@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-export const HeaderRoot = styled.header`
+export const HeaderContainer = styled.header`
     position: sticky;
     top: env(safe-area-inset-top, 0px);
     z-index: 9;
