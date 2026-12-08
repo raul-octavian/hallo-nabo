@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components'
 
-const TopTabItem = styled.button<{ active: boolean; onClick?: () => void; primary?: boolean }>`flex: none;
+const TopTabItem = styled.button<{ $active: boolean; onClick?: () => void; $primary?: boolean }>`flex: none;
     position: relative;
     white-space: nowrap;
     padding: 9px 15px;
@@ -11,16 +11,16 @@ const TopTabItem = styled.button<{ active: boolean; onClick?: () => void; primar
     font-size: 14px;
     color: var(--muted);
 
-    ${({ active }) =>
-        active &&
+    ${({ $active }) =>
+        $active &&
         css`
             border-color: var(--teal);
             border-width: 2px;
             color: var(--teal);
         `}
 
-    ${({ primary }) =>
-        primary &&
+    ${({ $primary }) =>
+        $primary &&
         css`
             background: var(--teal);
             border-color: var(--teal);
