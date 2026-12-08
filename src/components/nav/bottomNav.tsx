@@ -3,6 +3,7 @@ import { css } from '@emotion/react'
 import { BottomTabItem } from './header/styledComponents'
 import { NAV_TABS } from './tabs'
 import { Badge } from './badge'
+import { TabKey } from '../../types'
 
 const rootCss = css({
     position: 'fixed',
@@ -34,9 +35,9 @@ const innerCss = css({
 const Inner = styled('div')(innerCss)
 
 type BottomNavProps = {
-    tab: string
+    tab: TabKey
     unread: number
-    onGo: (k: string) => void
+    onGo: (k: TabKey) => void
 }
 
 export const BottomNav = ({ tab, unread, onGo }: BottomNavProps) => {

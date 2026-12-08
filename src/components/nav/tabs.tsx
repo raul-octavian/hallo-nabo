@@ -3,9 +3,10 @@ import { PeopleIcon } from './icons/people-icon'
 import { NewIcon } from './icons/new-icon'
 import { MsgsIcon } from './icons/msgs-icon'
 import { MineIcon } from './icons/mine-icon'
+import { TabKey } from '../../types'
 
 type NavTab = {
-    key: string
+    key: TabKey
     label: string
     icon: React.ElementType
 }

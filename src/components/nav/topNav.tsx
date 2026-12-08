@@ -3,11 +3,12 @@ import styled from '@emotion/styled'
 import { css } from '@emotion/react'
 import { NAV_TABS } from './tabs'
 import { Badge } from './badge'
+import { TabKey } from '../../types'
 
 type TopNavProps = {
-    tab: string
+    tab: TabKey
     unread: number
-    onGo: (k: string) => void
+    onGo: (k: TabKey) => void
 }
 
 const topNavCss = css({
