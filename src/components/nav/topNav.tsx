@@ -35,8 +35,8 @@ export const TopNav = ({ tab, unread, onGo }: TopNavProps) => {
                 return (
                     <TopTabItem
                         key={navTab.key}
-                        active={tab === navTab.key}
-                        primary={isNew}
+                        $active={tab === navTab.key}
+                        $primary={isNew}
                         onClick={() => onGo(navTab.key)}
                     >
                         <span className="ic">

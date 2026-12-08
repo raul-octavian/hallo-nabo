@@ -48,8 +48,8 @@ export const BottomNav = ({ tab, unread, onGo }: BottomNavProps) => {
                     return (
                         <BottomTabItem
                             key={navTab.key}
-                            active={tab === navTab.key}
-                            isNew={navTab.key === 'new'}
+                            $active={tab === navTab.key}
+                            $isNew={navTab.key === 'new'}
                             onClick={() => onGo(navTab.key)}
                         >
                             <span className="ic">

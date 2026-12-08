@@ -13,7 +13,7 @@ import {
 } from './styledComponents'
 
 type HeaderProps = {
-    me: { n: string; f: string; r: string }
+    me: { name: string; floor: string; role: string }
     unread: number
     menu: boolean
     onMenu: () => void
@@ -29,7 +29,7 @@ export const Header = ({
     onBell,
     onSignOut,
 }: HeaderProps) => {
-    const isAdmin = me.r === 'admin'
+    const isAdmin = me.role === 'admin'
 
     return (
         <HeaderContainer>
@@ -41,15 +41,15 @@ export const Header = ({
                     <Badge unreadMessages={unread} />
                 </BellButton>
                 <MeButton onClick={onMenu} className="me">
-                    <Avatar>{me.n[0]}</Avatar>
-                    <span>{me.n}</span>
+                    <Avatar>{me.name[0]}</Avatar>
+                    <span>{me.name}</span>
                 </MeButton>
             </ActionButtonHeaderContainer>
 
             {menu && (
                 <Menu>
                     <Hint>
-                        Signed in as {me.n} · {me.f}, role:{' '}
+                        Signed in as {me.name} · {me.floor}, role:{' '}
                         {isAdmin ? 'Admin' : 'Resident'}
                     </Hint>
                     <WhoButton onClick={onSignOut}>Sign out</WhoButton>
