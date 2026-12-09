@@ -8,7 +8,8 @@ export const USERS: User[] = [
     { id: 'sofie', name: 'Sofie', floor: 'Ground floor', role: 'admin' },
 ]
 
-export const who = (id: string): User => USERS.find(u => u.id === id) || USERS[0]
+export const who = (id: string): User =>
+    USERS.find(u => u.id === id) || USERS[0]
 
 export const ago = (t: number): string => {
     const d = (Date.now() - t) / DAY
@@ -17,13 +18,16 @@ export const ago = (t: number): string => {
 
 export const fmtTime = (t: number): string =>
     Date.now() - t < DAY
-        ? new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        ? new Date(t).toLocaleTimeString([], {
+              hour: '2-digit',
+              minute: '2-digit',
+          })
         : ago(t)
 
 export const thread = (msgs: Message[], a: string, b: string): Message[] =>
     msgs
         .filter(
-            (m) =>
+            m =>
                 (m.senderId === a && m.recipientId === b) ||
                 (m.senderId === b && m.recipientId === a),
         )
