@@ -1,7 +1,10 @@
 import styled from '@emotion/styled'
 import { css } from '@emotion/react'
 
-export const CardArticle = styled('article')<{ $announcement?: boolean; $retired?: boolean }>`
+export const CardArticle = styled('article')<{
+    $announcement?: boolean
+    $retired?: boolean
+}>`
     position: relative;
     background: var(--card);
     color: var(--ink);
@@ -23,4 +26,8 @@ export const CardArticle = styled('article')<{ $announcement?: boolean; $retired
             opacity: 0.6;
             filter: grayscale(0.5);
         `}
+        
+    &:nth-child(even) {
+        transform: rotate(1.5deg);
+    }
 `
