@@ -1,7 +1,10 @@
 import styled from '@emotion/styled'
 import { css } from '@emotion/react'
 
-export const StatusChip = styled('button')<{ $status?: number; $disabled?: boolean }>`
+export const StatusChip = styled('button')<{
+    $status?: number
+    $disabled?: boolean
+}>`
     padding: 8px 13px;
     border-radius: 99px;
     font-weight: 800;

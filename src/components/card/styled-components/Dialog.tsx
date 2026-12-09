@@ -22,12 +22,16 @@ export const DialogPanel = styled('div')`
 `
 
 export const DialogTitle = styled('h3')`
-    font: 600 18px/1.2 Nunito, sans-serif;
+    font:
+        600 18px/1.2 Nunito,
+        sans-serif;
     margin: 0 0 8px;
 `
 
 export const DialogBody = styled('p')`
-    font: 400 15px/1.5 Nunito, sans-serif;
+    font:
+        400 15px/1.5 Nunito,
+        sans-serif;
     color: var(--muted);
     margin: 0 0 20px;
 `
