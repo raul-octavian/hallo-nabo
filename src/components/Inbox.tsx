@@ -41,6 +41,7 @@ export function Inbox({
                     <Av>{partner.user.name[0]}</Av>
                     <Pi>
                         <b>{partner.user.name}</b>
+                        <br />
                         <small>
                             {partner.lastMessage?.senderId === currentUser.id
                                 ? 'You: '
