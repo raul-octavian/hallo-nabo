@@ -41,7 +41,9 @@ export const TopNav = ({ tab, unread, onGo }: TopNavProps) => {
                         onClick={() => onGo(navTab.key)}
                     >
                         <span className="ic">
-                            {navTab.key === 'msgs' && <Badge unreadMessages={unread} />}
+                            {navTab.key === 'msgs' && (
+                                <Badge unreadMessages={unread} />
+                            )}
                         </span>
                         {isNew ? 'New' : navTab.label}{' '}
                     </TopTabItem>

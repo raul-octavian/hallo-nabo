@@ -1,5 +1,5 @@
 import styled from '@emotion/styled'
-import {css} from '@emotion/react'
+import { css } from '@emotion/react'
 
 type BadgeSpanProps = {
     unreadMessages?: number
@@ -26,9 +26,8 @@ const BadgeSpan = styled('span')(badgeCss)
 
 export const Badge = ({ unreadMessages }: BadgeSpanProps) => {
     if (!unreadMessages) {
-
         return null
-    } 
+    }
 
     return <BadgeSpan>{unreadMessages}</BadgeSpan>
 }

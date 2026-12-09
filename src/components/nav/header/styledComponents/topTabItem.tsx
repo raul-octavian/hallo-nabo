@@ -1,6 +1,11 @@
 import styled, { css } from 'styled-components'
 
-const TopTabItem = styled.button<{ $active: boolean; onClick?: () => void; $primary?: boolean }>`flex: none;
+const TopTabItem = styled.button<{
+    $active: boolean
+    onClick?: () => void
+    $primary?: boolean
+}>`
+    flex: none;
     position: relative;
     white-space: nowrap;
     padding: 9px 15px;

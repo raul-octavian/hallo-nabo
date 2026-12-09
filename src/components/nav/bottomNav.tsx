@@ -55,7 +55,9 @@ export const BottomNav = ({ tab, unread, onGo }: BottomNavProps) => {
                         >
                             <span className="ic">
                                 <Icon />
-                                {navTab.key === 'msgs' && <Badge unreadMessages={unread} />}
+                                {navTab.key === 'msgs' && (
+                                    <Badge unreadMessages={unread} />
+                                )}
                             </span>
                             {navTab.label}
                         </BottomTabItem>

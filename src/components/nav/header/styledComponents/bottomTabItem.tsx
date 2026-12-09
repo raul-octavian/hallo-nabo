@@ -1,6 +1,11 @@
 import styled, { css } from 'styled-components'
 
-const BottomTabItem = styled.button<{ $active: boolean; $isNew: boolean; onClick?: () => void }>`background: none;
+const BottomTabItem = styled.button<{
+    $active: boolean
+    $isNew: boolean
+    onClick?: () => void
+}>`
+    background: none;
     display: flex;
     position: relative;
     flex-direction: column;
