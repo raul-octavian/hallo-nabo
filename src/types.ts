@@ -41,8 +41,16 @@ export type Actions = {
     toggleWant: (id: number) => void
     setRetired: (id: number, retired: boolean) => void
     addReply: (id: number, text: string) => void
-    addPost: (data: { kind: Post['kind']; title: string; body: string; price?: number }) => void
-    editPost: (id: number, data: { title: string; body: string; price?: number }) => void
+    addPost: (data: {
+        kind: Post['kind']
+        title: string
+        body: string
+        price?: number
+    }) => void
+    editPost: (
+        id: number,
+        data: { title: string; body: string; price?: number },
+    ) => void
     send: (to: string, text: string) => void
     markRead: (other: string) => void
 }
