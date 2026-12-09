@@ -1,7 +1,9 @@
 import { TabKey } from '../../types'
 import { useApp } from '../../context/AppContext'
 import Compose from '../Compose'
-import { People, Inbox, Chat } from '../Messages'
+import { People } from '../People'
+import { Inbox } from '../Inbox'
+import { Chat } from '../Chat'
 import Feed from '../Feed'
 
 export function TabBody() {
@@ -43,7 +45,13 @@ export function TabBody() {
                 onInbox={onInbox}
             />
         ),
-        people: <People me={me!} posts={posts} onMessage={onMessage} />,
+        people: (
+            <People
+                currentUser={me!}
+                posts={posts}
+                onSelectMessage={onMessage}
+            />
+        ),
         new: (
             <Compose
                 key={editing ? editing.id : 'new'}
@@ -53,15 +61,15 @@ export function TabBody() {
                 onCancel={onCancelNew}
             />
         ),
-        msgs: <Inbox me={me!} msgs={msgs} />,
+        msgs: <Inbox currentUser={me!} messages={msgs} />,
         chat: (
             <Chat
                 key={chatWith}
-                me={me!}
-                other={chatWith || ''}
-                msgs={msgs}
+                currentUser={me!}
+                otherUserId={chatWith || ''}
+                messages={msgs}
                 onBack={onBackToInbox}
-                onSend={onSendMessage}
+                onSendMessage={onSendMessage}
             />
         ),
         mine: (
