@@ -8,8 +8,8 @@
     --butter: #f4d58d;
     --brick: #c2553f;
     /* Opacity-computed variants (replaces hex alpha codes) */
-    --shadow-sm: rgba(0, 0, 0, 0.12);   /* was #0002 */
-    --shadow-md: rgba(0, 0, 0, 0.18);   /* was #0003 */
+    --shadow-sm: rgba(0, 0, 0, 0.12); /* was #0002 */
+    --shadow-md: rgba(0, 0, 0, 0.18); /* was #0003 */
     --tape-bg: rgba(244, 213, 141, 0.8); /* was #f4d58dcc */
     --tape-ann-bg: rgba(255, 255, 255, 0.6); /* was #ffffff99 */
     --reply-even-bg: #cfe6e2;

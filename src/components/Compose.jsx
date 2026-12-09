@@ -14,8 +14,15 @@ export default function Compose({ editing, isAdmin, onSave, onCancel }) {
     ]
 
     const submit = () => {
-        if (!title.trim()) { return; }
-        onSave({ kind, title: title.trim(), body: body.trim(), price: Math.max(0, +price || 0) })
+        if (!title.trim()) {
+            return
+        }
+        onSave({
+            kind,
+            title: title.trim(),
+            body: body.trim(),
+            price: Math.max(0, +price || 0),
+        })
     }
 
     return (

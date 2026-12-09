@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import { seedPosts, seedMsgs } from './data'
-import { type Post, type Actions, type StoreState, STORE_VERSION } from './types'
+import {
+    type Post,
+    type Actions,
+    type StoreState,
+    STORE_VERSION,
+} from './types'
 
 const KEY = 'hallo-nabo-v2'
 
@@ -34,8 +39,10 @@ export function useStore() {
         } catch {}
     }, [s])
 
-    const up = (fn: (prev: StoreState) => StoreState) => setS(prev => fn(structuredClone(prev)))
-    const post = (d: StoreState, id: number): Post | undefined => d.posts.find(p => p.id === id)
+    const up = (fn: (prev: StoreState) => StoreState) =>
+        setS(prev => fn(structuredClone(prev)))
+    const post = (d: StoreState, id: number): Post | undefined =>
+        d.posts.find(p => p.id === id)
 
     const actions: Actions = {
         login: id =>
@@ -51,30 +58,39 @@ export function useStore() {
         cycleStatus: id =>
             up(d => {
                 const p = post(d, id)
-                if (p) { p.status = ((p.status ?? 0) + 1) % 3 }
+                if (p) {
+                    p.status = ((p.status ?? 0) + 1) % 3
+                }
                 return d
             }),
         toggleWant: id =>
             up(d => {
                 const p = post(d, id)
-                if (!p) { return d }
+                if (!p) {
+                    return d
+                }
                 p.interestedUsers = p.interestedUsers || []
                 const userId = d.user ?? ''
                 const i = p.interestedUsers.indexOf(userId)
-                if (i < 0) { p.interestedUsers.push(userId) }
-                else p.interestedUsers.splice(i, 1)
+                if (i < 0) {
+                    p.interestedUsers.push(userId)
+                } else p.interestedUsers.splice(i, 1)
                 return d
             }),
         setRetired: (id, ret) =>
             up(d => {
                 const p = post(d, id)
-                if (p) { p.retired = ret }
+                if (p) {
+                    p.retired = ret
+                }
                 return d
             }),
         addReply: (id, t) =>
             up(d => {
                 const p = post(d, id)
-                if (p) { p.replies.push({ authorId: d.user ?? '', text: t }) }
+                if (p) {
+                    p.replies.push({ authorId: d.user ?? '', text: t })
+                }
                 return d
             }),
         addPost: data =>
@@ -89,7 +105,9 @@ export function useStore() {
                     timestamp: Date.now(),
                     replies: [],
                 }
-                if (p.kind === 'notice') { p.status = 0 }
+                if (p.kind === 'notice') {
+                    p.status = 0
+                }
                 if (p.kind === 'swap') {
                     p.price = data.price ?? 0
                     p.interestedUsers = []
@@ -104,7 +122,9 @@ export function useStore() {
                     p.title = data.title
                     p.body = data.body
                     p.edited = true
-                    if (p.kind === 'swap') { p.price = data.price ?? 0 }
+                    if (p.kind === 'swap') {
+                        p.price = data.price ?? 0
+                    }
                 }
                 return d
             }),
@@ -124,7 +144,9 @@ export function useStore() {
         markRead: other =>
             up(d => {
                 d.msgs.forEach(m => {
-                    if (m.senderId === other && m.recipientId === d.user) { m.isRead = true }
+                    if (m.senderId === other && m.recipientId === d.user) {
+                        m.isRead = true
+                    }
                 })
                 return d
             }),

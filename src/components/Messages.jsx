@@ -7,7 +7,9 @@ export function People({ me, posts, onMessage }) {
             <h2>Neighbours</h2>
             <div className="list">
                 {USERS.filter(u => u.id !== me.id).map(u => {
-                    const n = posts.filter(p => p.authorId === u.id && !p.retired).length
+                    const n = posts.filter(
+                        p => p.authorId === u.id && !p.retired,
+                    ).length
                     return (
                         <div key={u.id} className="person">
                             <span className="av big">{u.name[0]}</span>
@@ -94,7 +96,9 @@ export function Chat({ me, other, msgs, onBack, onSend }) {
         window.scrollTo(0, document.body.scrollHeight)
     }, [t.length])
     const send = () => {
-        if (!text.trim()) { return; }
+        if (!text.trim()) {
+            return
+        }
         onSend(other, text.trim())
         setText('')
     }
