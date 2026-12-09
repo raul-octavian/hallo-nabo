@@ -22,7 +22,7 @@ const badgeCss = css({
     verticalAlign: 1,
 })
 
-const BadgeSpan = styled('span')(badgeCss)
+export const BadgeSpan = styled('span')(badgeCss)
 
 export const Badge = ({ unreadMessages }: BadgeSpanProps) => {
     if (!unreadMessages) {

@@ -19,7 +19,7 @@ const rootCss = css({
     },
 })
 
-const Root = styled('div')(rootCss)
+export const Root = styled('div')(rootCss)
 
 const innerCss = css({
     maxWidth: 480,
@@ -32,7 +32,7 @@ const innerCss = css({
     },
 })
 
-const Inner = styled('div')(innerCss)
+export const Inner = styled('div')(innerCss)
 
 type BottomNavProps = {
     tab: TabKey

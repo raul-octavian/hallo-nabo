@@ -20,7 +20,7 @@ const topNavCss = css({
     gap: '10px',
 })
 
-const TopNavRoot = styled('nav')(topNavCss)
+export const TopNavRoot = styled('nav')(topNavCss)
 
 export const TopNav = ({ tab, unread, onGo }: TopNavProps) => {
     // Place the "New" post action first in the top nav
