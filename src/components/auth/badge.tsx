@@ -5,8 +5,8 @@ export const Badge = styled.span`
     padding: 4px 8px;
     border-radius: 99px;
     font-size: 11px;
-    letter-spacing: .1em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     background: var(--butter);
-    color: #2A2A2A;
+    color: #2a2a2a;
 `
