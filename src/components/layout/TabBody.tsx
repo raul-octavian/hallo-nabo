@@ -43,9 +43,7 @@ export function TabBody() {
                 onInbox={onInbox}
             />
         ),
-        people: (
-            <People me={me!} posts={posts} onMessage={onMessage} />
-        ),
+        people: <People me={me!} posts={posts} onMessage={onMessage} />,
         new: (
             <Compose
                 key={editing ? editing.id : 'new'}
@@ -55,9 +53,7 @@ export function TabBody() {
                 onCancel={onCancelNew}
             />
         ),
-        msgs: (
-            <Inbox me={me!} msgs={msgs} onOpen={onMessage} />
-        ),
+        msgs: <Inbox me={me!} msgs={msgs} />,
         chat: (
             <Chat
                 key={chatWith}
