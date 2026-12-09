@@ -1,5 +1,18 @@
-import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react'
-import { type User, type Post, type Message, type Actions, TabKey } from '../types'
+import {
+    createContext,
+    useContext,
+    useState,
+    useCallback,
+    useEffect,
+    ReactNode,
+} from 'react'
+import {
+    type User,
+    type Post,
+    type Message,
+    type Actions,
+    TabKey,
+} from '../types'
 import { who } from '../data'
 import { useStore } from '../useStore'
 
@@ -26,7 +39,12 @@ interface AppContextType {
     go: (tab: TabKey) => void
     openChat: (id: string) => void
     editPost: (post: Post) => void
-    savePost: (data: { kind: Post['kind']; title: string; body: string; price?: number }) => void
+    savePost: (data: {
+        kind: Post['kind']
+        title: string
+        body: string
+        price?: number
+    }) => void
     signOut: () => void
     toggleMenu: () => void
     onEdit: (post: Post) => void
@@ -54,7 +72,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     // Computed values
     const unread = msgs.filter(m => m.recipientId === user && !m.isRead).length
     const chatUnread = msgs.some(
-        m => m.senderId === chatWith && m.recipientId === user && !m.isRead
+        m => m.senderId === chatWith && m.recipientId === user && !m.isRead,
     )
 
     // Mark messages as read when opening a chat
@@ -101,7 +119,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }, [])
 
     const savePost = useCallback(
-        (data: { kind: Post['kind']; title: string; body: string; price?: number }) => {
+        (data: {
+            kind: Post['kind']
+            title: string
+            body: string
+            price?: number
+        }) => {
             if (editing) {
                 actions.editPost(editing.id, data)
                 setEditing(null)
@@ -113,7 +136,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             }
             window.scrollTo(0, 0)
         },
-        [actions, editing]
+        [actions, editing],
     )
 
     const signOut = useCallback(() => {
@@ -150,10 +173,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
         window.scrollTo(0, 0)
     }, [])
 
-    const onSendMessage = useCallback((to: string, text: string) => {
-        actions.send(to, text)
-        go('msgs')
-    }, [actions, go])
+    const onSendMessage = useCallback(
+        (to: string, text: string) => {
+            actions.send(to, text)
+            go('msgs')
+        },
+        [actions, go],
+    )
 
     const value: AppContextType = {
         user,
